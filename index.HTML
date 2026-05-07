@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aisha Javedbhai Memon – Data Scientist & AI Enthusiast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #08090d;
+    --bg2: #0e1018;
+    --bg3: #131620;
+    --card: #111420;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4fd1c5;
+    --accent2: #7c6af7;
+    --accent3: #f6ad55;
+    --text: #e8eaf0;
+    --muted: #7a7f96;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 4px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 6%;
+    background: rgba(8,9,13,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.03em; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    padding: .5rem 1.3rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: .85rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 6% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(79,209,197,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: flex; align-items: center; gap: 5rem;
+    width: 100%; max-width: 1100px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .35rem .9rem;
+    background: rgba(79,209,197,0.08);
+    border: 1px solid rgba(79,209,197,0.2);
+    border-radius: 50px;
+    font-size: .78rem; color: var(--accent);
+    font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(2.8rem, 6vw, 4.2rem);
+    line-height: 1.08; color: var(--white);
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-role {
+    font-size: 1.05rem; color: var(--muted);
+    margin: 1rem 0 .5rem;
+    font-weight: 400;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero-tagline {
+    font-style: italic; color: var(--accent2);
+    font-size: 1rem; margin-bottom: 2rem;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .6s .4s ease both;
+  }
+  .btn-primary {
+    padding: .75rem 1.8rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 50px;
+    color: var(--white); font-size: .9rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+  .btn-outline {
+    padding: .75rem 1.8rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text); font-size: .9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: border-color .2s, color .2s, transform .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* Profile Photo */
+  .hero-photo {
+    flex-shrink: 0;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .photo-ring {
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 60px rgba(124,106,247,0.3);
+  }
+  .photo-ring img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid var(--bg);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--white); margin-bottom: .5rem; line-height: 1.2;
+  }
+  .section-sub {
+    color: var(--muted); font-size: .95rem;
+    max-width: 560px; margin-bottom: 3.5rem;
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px; margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--muted); margin-bottom: 1.1rem; font-size: .97rem;
+  }
+  .about-text p strong { color: var(--text); }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .stat-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+
+  /* ── EDUCATION ── */
+  .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    border-radius: 0 0 0 16px;
+  }
+  .edu-card:hover { border-color: rgba(79,209,197,0.3); transform: translateY(-4px); }
+  .edu-icon { font-size: 2rem; margin-bottom: .8rem; }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--white); margin-bottom: .4rem;
+  }
+  .edu-school { font-size: .88rem; color: var(--accent); font-weight: 500; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  .skill-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+    font-size: .9rem; font-weight: 500;
+    color: var(--text);
+    transition: all .25s;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,209,197,0.06);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(79,209,197,0.1);
+  }
+  .skill-pill .skill-icon { font-size: 1.5rem; margin-bottom: .4rem; display: block; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(124,106,247,0.35);
+    box-shadow: 0 16px 40px rgba(124,106,247,0.12);
+  }
+  .project-img {
+    width: 100%; height: 190px;
+    object-fit: cover; display: block;
+    background: var(--bg3);
+  }
+  .project-body { padding: 1.5rem; }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--white); margin-bottom: .5rem;
+  }
+  .project-desc { font-size: .86rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.6; }
+  .btn-sm {
+    display: inline-block;
+    padding: .45rem 1.1rem;
+    border: 1px solid var(--accent2);
+    border-radius: 50px;
+    color: var(--accent2); font-size: .8rem; font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-sm:hover { background: var(--accent2); color: var(--white); }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+    cursor: pointer;
+  }
+  .cert-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(246,173,85,0.4);
+  }
+  .cert-img {
+    width: 100%; height: 160px;
+    object-fit: cover; display: block;
+    background: var(--bg3);
+  }
+  .cert-body { padding: 1.1rem; }
+  .cert-title { font-size: .9rem; font-weight: 600; color: var(--white); margin-bottom: .5rem; }
+  .cert-view {
+    font-size: .78rem; color: var(--accent3);
+    font-weight: 500; display: flex; align-items: center; gap: .3rem;
+  }
+
+  /* ── FREELANCE ── */
+  .freelance-section {
+    background: linear-gradient(135deg, rgba(124,106,247,0.08), rgba(79,209,197,0.06));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .freelance-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .freelance-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 2rem;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .freelance-sub { color: var(--muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .service-tags {
+    display: flex; gap: .8rem; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 2.5rem;
+  }
+  .service-tag {
+    padding: .4rem 1.1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: .85rem; color: var(--text);
+  }
+  .freelance-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info p {
+    color: var(--muted); margin-bottom: 2rem; font-size: .96rem;
+  }
+  .contact-email {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    transition: border-color .2s;
+  }
+  .contact-email:hover { border-color: var(--accent); }
+  .email-icon { font-size: 1.5rem; }
+  .email-addr { font-size: .9rem; color: var(--accent); font-weight: 500; word-break: break-all; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .85rem 1.1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent2); }
+  .form-group textarea { min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 6%;
+    text-align: center;
+    color: var(--muted); font-size: .85rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.9);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .lightbox.active { opacity: 1; pointer-events: all; }
+  .lightbox img {
+    max-width: 90vw; max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+  }
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 2rem; color: var(--white);
+    cursor: pointer; line-height: 1;
+    transition: color .2s;
+  }
+  .lightbox-close:hover { color: var(--accent); }
+
+  /* ── PROJECT MODAL ── */
+  .proj-modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .proj-modal-overlay.active { opacity: 1; pointer-events: all; }
+  .proj-modal-wrapper { position: relative; width: 100%; max-width: 760px; }
+  .proj-modal {
+    background: var(--card);
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 24px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    transform: translateY(30px) scale(0.97);
+    transition: transform .35s ease;
+    scrollbar-width: thin;
+  }
+  .proj-modal-overlay.active .proj-modal { transform: translateY(0) scale(1); }
+  .proj-modal-banner {
+    width: 100%; height: 280px;
+    object-fit: cover; display: block;
+    border-radius: 24px 24px 0 0;
+  }
+  .proj-modal-body { padding: 2rem 2.2rem 2.5rem; }
+  .proj-modal-tags { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .proj-modal-tag {
+    padding: .28rem .8rem;
+    background: rgba(124,106,247,0.12);
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 50px; font-size: .75rem;
+    color: var(--accent2); font-weight: 500;
+  }
+  .proj-modal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.6rem;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .proj-modal-desc { color: var(--muted); font-size: .95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+  .proj-modal-highlights {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.2rem 1.5rem; margin-bottom: 1.8rem;
+  }
+  .proj-modal-highlights h4 {
+    font-size: .82rem; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .1em;
+    font-weight: 600; margin-bottom: .8rem;
+  }
+  .proj-modal-highlights ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .proj-modal-highlights ul li {
+    font-size: .9rem; color: var(--text);
+    display: flex; align-items: flex-start; gap: .6rem;
+  }
+  .proj-modal-highlights ul li::before { content: '▸'; color: var(--accent2); flex-shrink: 0; }
+  .proj-modal-close {
+    position: absolute; top: -14px; right: -14px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 50%; width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--white);
+    cursor: pointer; transition: background .2s; z-index: 10;
+  }
+  .proj-modal-close:hover { background: var(--accent2); border-color: var(--accent2); }
+  @media (max-width: 600px) {
+    .proj-modal-banner { height: 190px; }
+    .proj-modal-body { padding: 1.3rem 1.3rem 2rem; }
+    .proj-modal-title { font-size: 1.25rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 5% 4rem; }
+    .hero-inner { flex-direction: column-reverse; gap: 2rem; text-align: center; }
+    .hero-btns { justify-content: center; }
+    .photo-ring { width: 180px; height: 180px; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .edu-cards { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .freelance-section { padding: 2.5rem 1.5rem; }
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">AM.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#freelance">Freelance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:faridamemon231@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Open to Opportunities</div>
+      <h1 class="hero-name">Aisha Javedbhai<br/><span>Memon</span></h1>
+      <p class="hero-role">Data Scientist &nbsp;•&nbsp; AI Enthusiast &nbsp;•&nbsp; Data Analyst</p>
+      <p class="hero-tagline">"Transforming Data into Insights with AI"</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects">View My Work</a>
+        <a class="btn-outline" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-ring">
+        <img src="https://i.ibb.co/WW3Xv65r/83773c4e-be66-4ccd-a7f3-95a47730ad98.jpg" alt="Aisha Memon"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Hi! I'm <strong>Aisha Javedbhai Memon</strong>, a passionate <strong>Data Scientist and AI Enthusiast</strong> on a mission to turn raw data into actionable insights.</p>
+        <p>I specialize in <strong>data analysis, cleaning, and visualization</strong> — building pipelines that reveal patterns hidden in complex datasets and make decision-making smarter.</p>
+        <p>With a strong foundation in <strong>Machine Learning and Generative AI</strong>, I focus on solving real-world challenges that create meaningful impact.</p>
+        <p>I believe in <strong>continuous learning</strong> — always upskilling, always building, always pushing boundaries in the AI era.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Certifications Earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Skills Mastered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Degrees in Progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="divider"></div>
+    <div class="edu-cards">
+      <div class="edu-card reveal">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">Jain University</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">🤖</div>
+        <div class="edu-degree">AI & Data Science — Hybrid Program</div>
+        <div class="edu-school">IIT Indore · Drishti CPS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">Technical Toolkit</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-pill reveal"><span class="skill-icon">🐍</span>Python</div>
+      <div class="skill-pill reveal"><span class="skill-icon">🐼</span>Pandas</div>
+      <div class="skill-pill reveal"><span class="skill-icon">🗄️</span>SQL</div>
+      <div class="skill-pill reveal"><span class="skill-icon">📊</span>Data Analysis</div>
+      <div class="skill-pill reveal"><span class="skill-icon">🧹</span>Data Cleaning</div>
+      <div class="skill-pill reveal"><span class="skill-icon">🤖</span>Machine Learning</div>
+      <div class="skill-pill reveal"><span class="skill-icon">✨</span>Generative AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">A selection of projects showcasing data science and software development skills. Click <strong style="color:var(--accent2)">View Project</strong> to explore details.</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://i.ibb.co/wF0b7XSJ/84320-D47-303-D-4-C27-A824-FC9-DE7-DBDA06.png" alt="Bank Management System"/>
+        <div class="project-body">
+          <div class="project-title">Bank Management System</div>
+          <p class="project-desc">A comprehensive banking application built with Python featuring account management, transaction tracking, and secure data handling.</p>
+          <button class="btn-sm" onclick="openProject(0)">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://i.ibb.co/ks9w7Fw5/190-F595-D-81-B0-40-C3-BCF8-88-F8-C907-D417.png" alt="Library Management System"/>
+        <div class="project-body">
+          <div class="project-title">Library Management System</div>
+          <p class="project-desc">A full-featured library management solution with book cataloging, member management, issue/return tracking, and reporting features.</p>
+          <button class="btn-sm" onclick="openProject(1)">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://i.ibb.co/Zzq2bMVq/171-AAA3-F-5-E69-459-C-BF6-A-755-E4-A2-DC31-C.png" alt="Flight Booking System"/>
+        <div class="project-body">
+          <div class="project-title">Flight Booking System</div>
+          <p class="project-desc">A complete flight reservation platform with seat selection, booking management, fare calculation, and passenger record handling.</p>
+          <button class="btn-sm" onclick="openProject(2)">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://i.ibb.co/LhhjmxzR/D8220144-96-E1-46-B7-9-B31-BFDB0-DC3140-B.png" alt="Sales Analysis"/>
+        <div class="project-body">
+          <div class="project-title">Sales Analysis</div>
+          <p class="project-desc">End-to-end sales data analysis using Pandas and visualization libraries to uncover trends, patterns, and actionable business insights.</p>
+          <button class="btn-sm" onclick="openProject(3)">View Project →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://i.ibb.co/Xx9GZB38/BD2431-CC-50-AD-4-F51-9713-7-F1-D142-DC5-E2.png" alt="COVID-19 Analysis"/>
+        <div class="project-body">
+          <div class="project-title">COVID-19 Analysis</div>
+          <p class="project-desc">Comprehensive data analysis of COVID-19 global trends — tracking cases, recoveries, and fatalities with visualizations to support health insights.</p>
+          <button class="btn-sm" onclick="openProject(4)">View Project →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="proj-modal-overlay" id="projModal" onclick="handleModalOverlayClick(event)">
+  <div class="proj-modal-wrapper">
+    <button class="proj-modal-close" onclick="closeProject()">✕</button>
+    <div class="proj-modal" id="projModalBox">
+      <img class="proj-modal-banner" id="pmBanner" src="" alt=""/>
+      <div class="proj-modal-body">
+        <div class="proj-modal-tags" id="pmTags"></div>
+        <div class="proj-modal-title" id="pmTitle"></div>
+        <p class="proj-modal-desc" id="pmDesc"></p>
+        <div class="proj-modal-highlights">
+          <h4>Key Highlights</h4>
+          <ul id="pmHighlights"></ul>
+        </div>
+        <a id="pmOpenBtn" class="btn-primary" target="_blank" rel="noopener noreferrer" style="display:none; text-decoration:none; font-size:.9rem;">🔗 Open Full Project →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Industry-recognized certifications validating expertise in AI, data, and technology.</p>
+    <div class="certs-grid">
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/GQ2TNQsB/edf4d579-3211-490b-8803-72fd2cc149f0.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/GQ2TNQsB/edf4d579-3211-490b-8803-72fd2cc149f0.jpg" alt="AI Agents Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">AI Agents Certification</div>
+          <div class="cert-view">🔗 Google + Kaggle &nbsp;→ View Full</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/zVxn6n6M/6be46411-f6af-4bcb-a7a7-199ae733e574.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/zVxn6n6M/6be46411-f6af-4bcb-a7a7-199ae733e574.jpg" alt="VOKZO Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">VOKZO Certificate</div>
+          <div class="cert-view">🔗 VOKZO &nbsp;→ View Full</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/V01N24hS/9f1d51d9-4481-4bfb-a285-a32768926dac.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/V01N24hS/9f1d51d9-4481-4bfb-a285-a32768926dac.jpg" alt="SQL Certification"/>
+        <div class="cert-body">
+          <div class="cert-title">SQL Certification</div>
+          <div class="cert-view">🔗 SQL &nbsp;→ View Full</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/MDpfnf2H/60b0dc6b-a28c-4eba-a59b-2f1edf84b072.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/MDpfnf2H/60b0dc6b-a28c-4eba-a59b-2f1edf84b072.jpg" alt="AI Tools Workshop"/>
+        <div class="cert-body">
+          <div class="cert-title">AI Tools Workshop</div>
+          <div class="cert-view">🔗 Workshop &nbsp;→ View Full</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/9kwRTCBB/4da90e84-d66f-4647-bfa3-f54b58780356.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/9kwRTCBB/4da90e84-d66f-4647-bfa3-f54b58780356.jpg" alt="Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">Achievement Certificate</div>
+          <div class="cert-view">🔗 View Full Certificate</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/99gBQrKp/4c24ec5c-7ede-40ad-9014-f2df808f282b.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/99gBQrKp/4c24ec5c-7ede-40ad-9014-f2df808f282b.jpg" alt="Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">Professional Certificate</div>
+          <div class="cert-view">🔗 View Full Certificate</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/wNvYqS0H/cb9616bd-54fa-4973-965b-c0863e26fcba.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/wNvYqS0H/cb9616bd-54fa-4973-965b-c0863e26fcba.jpg" alt="Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">Training Certificate</div>
+          <div class="cert-view">🔗 View Full Certificate</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/JWCnqQ7G/IMG-6716.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/JWCnqQ7G/IMG-6716.jpg" alt="Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">Completion Certificate</div>
+          <div class="cert-view">🔗 View Full Certificate</div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" onclick="openLightbox('https://i.ibb.co/hRwnc3Vb/IMG-6720.jpg')">
+        <img class="cert-img" src="https://i.ibb.co/hRwnc3Vb/IMG-6720.jpg" alt="Certificate"/>
+        <div class="cert-body">
+          <div class="cert-title">Excellence Certificate</div>
+          <div class="cert-view">🔗 View Full Certificate</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FREELANCE -->
+<section id="freelance">
+  <div class="section-inner">
+    <div class="section-label">Freelance</div>
+    <h2 class="section-title">Work With Me</h2>
+    <div class="divider"></div>
+    <div class="freelance-section reveal">
+      <div class="freelance-title">Expert Freelancer – Do Your Work With Us</div>
+      <p class="freelance-sub">Need intelligent data solutions? I offer end-to-end data science services — from raw data cleaning to AI-powered business insights.</p>
+      <div class="service-tags">
+        <span class="service-tag">📊 Data Analysis</span>
+        <span class="service-tag">🗄️ SQL &amp; Pandas</span>
+        <span class="service-tag">🤖 AI Solutions</span>
+        <span class="service-tag">📈 Dashboards</span>
+        <span class="service-tag">🧹 Data Cleaning</span>
+      </div>
+      <div class="freelance-btns">
+        <a class="btn-primary" href="mailto:faridamemon231@gmail.com">Hire Me</a>
+        <a class="btn-outline" href="mailto:faridamemon231@gmail.com">Start a Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-sub">✨ "Let's connect, collaborate, and build intelligent solutions together."</p>
+    <div class="divider"></div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p>Have a project in mind or just want to say hello? I'd love to hear from you. Whether it's a data challenge, AI project, or freelance opportunity — let's talk!</p>
+        <div class="contact-email">
+          <div class="email-icon">📧</div>
+          <a class="email-addr" href="mailto:faridamemon231@gmail.com">faridamemon231@gmail.com</a>
+        </div>
+        <a class="btn-primary" href="mailto:faridamemon231@gmail.com">Send Me an Email</a>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label for="fname">Your Name</label>
+          <input id="fname" type="text" placeholder="e.g. Rahul Sharma"/>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input id="femail" type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendForm()" style="border:none; cursor:pointer; font-family: inherit; font-size:.9rem;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; Built with ❤️ by <span>Aisha Javedbhai Memon</span> · Data Scientist &amp; AI Enthusiast</p>
+  <p style="margin-top:.4rem; font-size:.78rem;">© 2025 All Rights Reserved</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt="Certificate"/>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── PROJECT DATA ──
+  const projects = [
+    {
+      title: 'Bank Management System',
+      img: 'https://i.ibb.co/wF0b7XSJ/84320-D47-303-D-4-C27-A824-FC9-DE7-DBDA06.png',
+      link: null,
+      tags: ['Python', 'OOP', 'File Handling', 'Data Management'],
+      desc: 'A fully functional Bank Management System developed in Python using Object-Oriented Programming principles. This project simulates real banking operations — allowing users to create accounts, deposit and withdraw money, check balances, transfer funds, and manage customer records securely.\n\nThe system uses structured data handling to persist account information and provides a clean console-based interface for seamless interaction. It demonstrates core programming skills including class design, exception handling, and data validation.',
+      highlights: [
+        'Create, update, and delete bank accounts',
+        'Deposit, withdrawal & fund transfer functionality',
+        'Balance inquiry and mini-statement generation',
+        'Secure data validation and error handling',
+        'OOP architecture with reusable Python classes',
+      ]
+    },
+    {
+      title: 'Library Management System',
+      img: 'https://i.ibb.co/ks9w7Fw5/190-F595-D-81-B0-40-C3-BCF8-88-F8-C907-D417.png',
+      link: null,
+      tags: ['Python', 'OOP', 'Data Management', 'CRUD Operations'],
+      desc: 'A complete Library Management System that digitizes traditional library operations. Built with Python and Object-Oriented Design, this system handles book inventory, member registration, book issuing and returning, fine calculation, and report generation — all in a structured, maintainable codebase.\n\nThe project reflects strong understanding of software design patterns, data modeling, and CRUD operations — skills directly applicable to building real-world enterprise software applications.',
+      highlights: [
+        'Book cataloging with search and filter by title/author/genre',
+        'Member registration and profile management',
+        'Issue, return, and renewal tracking with due dates',
+        'Automatic fine calculation for overdue books',
+        'Report generation for inventory and member activity',
+      ]
+    },
+    {
+      title: 'Flight Booking System',
+      img: 'https://i.ibb.co/Zzq2bMVq/171-AAA3-F-5-E69-459-C-BF6-A-755-E4-A2-DC31-C.png',
+      link: 'https://drive.google.com/file/d/1xIiQr-S0-8oyFoQSqtccKBCkGl5DOQkF/view',
+      tags: ['Python', 'Booking System', 'OOP', 'Data Handling'],
+      desc: 'A complete Flight Booking System that handles the full reservation workflow — from searching available flights and selecting seats to confirming bookings and generating passenger tickets.\n\nBuilt with Python, the system manages flight schedules, fare classes, seat availability, and passenger records. It demonstrates real-world software engineering with clean modular code and user-friendly interaction flow.',
+      highlights: [
+        'Search flights by origin, destination, and date',
+        'Seat selection with class options (Economy / Business)',
+        'Booking confirmation with passenger details',
+        'Fare calculation based on route and seat class',
+        'Cancel and modify reservation functionality',
+      ]
+    },
+    {
+      title: 'Sales Analysis',
+      img: 'https://i.ibb.co/LhhjmxzR/D8220144-96-E1-46-B7-9-B31-BFDB0-DC3140-B.png',
+      link: null,
+      tags: ['Python', 'Pandas', 'Matplotlib', 'Data Analysis', 'EDA'],
+      desc: 'An end-to-end sales data analysis project using Python and Pandas to transform raw transaction records into clear business intelligence. The project covers the full data science pipeline — from loading and cleaning messy CSV data to generating visual charts that reveal monthly trends, top-selling products, and regional performance.\n\nKey visualizations include bar charts, line graphs, and heatmaps that make it easy for stakeholders to understand sales performance at a glance and make data-driven decisions.',
+      highlights: [
+        'Cleaned and pre-processed raw sales CSV datasets',
+        'Identified top-performing products and regions',
+        'Monthly and quarterly revenue trend analysis',
+        'Customer segmentation based on purchase patterns',
+        'Interactive charts using Matplotlib and Seaborn',
+      ]
+    },
+    {
+      title: 'COVID-19 Analysis',
+      img: 'https://i.ibb.co/Xx9GZB38/BD2431-CC-50-AD-4-F51-9713-7-F1-D142-DC5-E2.png',
+      link: 'https://drive.google.com/file/d/1v08pGaRVgHPp7R_86bQ5W5n-K2hImNxh/view',
+      tags: ['Python', 'Pandas', 'Data Visualization', 'Public Health', 'EDA'],
+      desc: 'A comprehensive data analysis of the global COVID-19 pandemic using real-world datasets. This project tracks the spread of the virus across countries, analyzing confirmed cases, recoveries, fatalities, and vaccination rates over time.\n\nUsing Python, Pandas, and visualization libraries, the project generates insightful charts and trend reports that help understand the progression of the pandemic and the impact of public health measures.',
+      highlights: [
+        'Global case tracking — confirmed, recovered, deaths',
+        'Country-wise comparison and ranking analysis',
+        'Daily and cumulative trend visualizations',
+        'Mortality rate and recovery rate calculations',
+        'Vaccination rollout progress tracking',
+      ]
+    },
+  ];
+
+  function openProject(index) {
+    const p = projects[index];
+    document.getElementById('pmBanner').src = p.img;
+    document.getElementById('pmBanner').alt = p.title;
+    document.getElementById('pmTitle').textContent = p.title;
+    document.getElementById('pmDesc').innerHTML = p.desc.replace(/\n\n/g, '<br/><br/>');
+    // Tags
+    const tagsEl = document.getElementById('pmTags');
+    tagsEl.innerHTML = p.tags.map(t => `<span class="proj-modal-tag">${t}</span>`).join('');
+    // Highlights
+    const hlEl = document.getElementById('pmHighlights');
+    hlEl.innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+    // Open link button
+    const btnEl = document.getElementById('pmOpenBtn');
+    if (p.link) {
+      btnEl.style.display = 'inline-block';
+      btnEl.onclick = () => window.open(p.link, '_blank');
+    } else {
+      btnEl.style.display = 'none';
+    }
+    // Show modal
+    document.getElementById('projModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('projModalBox').scrollTop = 0;
+  }
+
+  function closeProject() {
+    document.getElementById('projModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function handleModalOverlayClick(e) {
+    if (e.target === document.getElementById('projModal')) closeProject();
+  }
+
+  // Lightbox (certificates)
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeProject(); closeLightbox(); }
+  });
+
+  // Contact form
+  function sendForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg = document.getElementById('fmsg').value.trim();
+    if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+    const mailto = `mailto:faridamemon231@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+    window.location.href = mailto;
+  }
+</script>
+</body>
+</html>
